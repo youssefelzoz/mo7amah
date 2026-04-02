@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات القانونية | عدالة Tech</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           تنسيقات صفحة الخدمات
+        ========================================= */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير مائي خفيف في خلفية الهيدر */
+        .page-header::after {
+            content: '\F4CB';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: -5%;
+            top: 20%;
+            font-size: 250px;
+            color: rgba(255, 255, 255, 0.03);
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .page-title {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* شبكة الخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* كارت الخدمة الاحترافي */
+        .service-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        /* خط علوي ذهبي يظهر عند الوقوف على الكارت */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: right;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.08);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .service-card:hover .service-icon {
+            color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        .service-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-desc {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+            text-align: right;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+
+        .service-features li {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-features i {
+            color: var(--accent-gold);
+            font-size: 16px;
+        }
+
+        .btn-service {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 1px solid #cbd5e1;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: inline-block;
+        }
+
+        .btn-service:hover {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border-color: var(--primary-dark);
+        }
+
+        /* قسم الذكاء الاصطناعي المدمج بالخدمات */
+        .ai-integration {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: 24px;
+            padding: 60px;
+            margin: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-integration::after {
+            content: '\F505';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: -20px;
+            bottom: -20px;
+            font-size: 200px;
+            color: rgba(212, 175, 55, 0.05);
+            pointer-events: none;
+        }
+
+        .ai-text h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 36px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .ai-text p {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .ai-feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .ai-feature-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .ai-feature-box:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .ai-feature-box i {
+            font-size: 28px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .ai-feature-box h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .ai-feature-box p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 992px) {
+            .ai-integration {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+            }
+
+            .ai-feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">الخدمات القانونية</h1>
+            <p class="page-desc">نغطي كافة التخصصات القانونية بدمج فريد بين خبرات المحامين المعتمدين وسرعة الذكاء
+                الاصطناعي.</p>
+        </div>
+    </section>
+
+    <section class="container section-padding" style="padding-top: 0;">
+        <div class="services-grid reveal">
+
+            <div class="service-card">
+                <i class="bi bi-buildings service-icon"></i>
+                <h3 class="service-title">تأسيس الشركات والأعمال</h3>
+                <p class="service-desc">دعم قانوني كامل للشركات الناشئة والمؤسسات، من اختيار الكيان القانوني وحتى
+                    استخراج السجل التجاري.</p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> صياغة عقود التأسيس والشراكة</li>
+                    <li><i class="bi bi-check2"></i> استخراج التراخيص والسجلات</li>
+                    <li><i class="bi bi-check2"></i> حوكمة الشركات والمساهمين</li>
+                </ul>
+                <button class="btn-service" onclick="window.location.href='lawyers.html'">اطلب محامي شركات</button>
+            </div>
+
+            <div class="service-card">
+                <i class="bi bi-file-earmark-text service-icon"></i>
+                <h3 class="service-title">صياغة ومراجعة العقود</h3>
+                <p class="service-desc">صياغة عقود قوية تحمي حقوقك وتجنبك الثغرات القانونية مستقبلاً باستخدام أحدث
+                    النماذج المعتمدة.</p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> عقود البيع والإيجار والعمل</li>
+                    <li><i class="bi bi-check2"></i> مراجعة العقود المبرمة للشركات</li>
+                    <li><i class="bi bi-check2"></i> التوليد الآلي للعقود (عبر البوت)</li>
+                </ul>
+                <button class="btn-service" onclick="toggleChat()">صغ عقدك بالذكاء الاصطناعي</button>
+            </div>
+
+            <div class="service-card">
+                <i class="bi bi-bank2 service-icon"></i>
+                <h3 class="service-title">القضايا المدنية والتجارية</h3>
+                <p class="service-desc">تمثيل قانوني احترافي في منازعات العقود، التعويضات، الشيكات، والقضايا التجارية
+                    بشتى أنواعها.</p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> مطالبات الديون والتعويضات</li>
+                    <li><i class="bi bi-check2"></i> منازعات الشركاء والأوراق التجارية</li>
+                    <li><i class="bi bi-check2"></i> قضايا الإيجارات والمقاولات</li>
+                </ul>
+                <button class="btn-service" onclick="window.location.href='lawyers.html'">ابحث عن محامي مدني</button>
+            </div>
+
+            <div class="service-card">
+                <i class="bi bi-lightbulb service-icon"></i>
+                <h3 class="service-title">الملكية الفكرية والعلامات</h3>
+                <p class="service-desc">نحمي أفكارك، إبداعاتك، وعلامتك التجارية من التقليد والسرقة محلياً ودولياً.</p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> تسجيل العلامات التجارية واللوجو</li>
+                    <li><i class="bi bi-check2"></i> براءات الاختراع وحقوق النشر</li>
+                    <li><i class="bi bi-check2"></i> قضايا التعدي على الملكية الفكرية</li>
+                </ul>
+                <button class="btn-service" onclick="window.location.href='lawyers.html'">استشارة ملكية فكرية</button>
+            </div>
+
+            <div class="service-card">
+                <i class="bi bi-people service-icon"></i>
+                <h3 class="service-title">الأحوال الشخصية والأسرة</h3>
+                <p class="service-desc">تعامل بسرية تامة واحترافية مع قضايا الأسرة، لضمان حقوقك وحقوق أبنائك بأسرع وقت.
+                </p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> قضايا النفقة، الحضانة، والرؤية</li>
+                    <li><i class="bi bi-check2"></i> إجراءات الطلاق والخلع</li>
+                    <li><i class="bi bi-check2"></i> تقسيم المواريث وإعلام الوراثة</li>
+                </ul>
+                <button class="btn-service" onclick="window.location.href='lawyers.html'">توكيل محامي أسرة</button>
+            </div>
+
+            <div class="service-card">
+                <i class="bi bi-person-workspace service-icon"></i>
+                <h3 class="service-title">القضايا العمالية والتأمينات</h3>
+                <p class="service-desc">سواء كنت صاحب عمل أو موظف، نضمن حقوقك العمالية وفقاً لقانون العمل والتأمينات
+                    الاجتماعية.</p>
+                <ul class="service-features">
+                    <li><i class="bi bi-check2"></i> الفصل التعسفي ومكافأة نهاية الخدمة</li>
+                    <li><i class="bi bi-check2"></i> لوائح العمل الداخلية للشركات</li>
+                    <li><i class="bi bi-check2"></i> تسويات مكاتب العمل والتأمينات</li>
+                </ul>
+                <button class="btn-service" onclick="window.location.href='lawyers.html'">اطلب محامي عمالي</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container reveal">
+        <div class="ai-integration">
+            <div class="ai-text">
+                <h2>المستشار الذكي:<br>سرعة التقنية في خدمتك</h2>
+                <p>لا تنتظر أياماً للحصول على إجابة أو صياغة عقد بسيط. في "عدالة TECH"، قمنا بدمج محرك ذكاء اصطناعي مدرب
+                    على ملايين الوثائق والأحكام القانونية ليقدم لك الدعم الفوري كخطوة أولى قبل توكيل المحامي البشري.</p>
+                <button class="btn-primary" onclick="toggleChat()" style="padding: 12px 30px;"><i
+                        class="bi bi-chat-dots"></i> جرب المساعد الذكي مجاناً</button>
+            </div>
+
+            <div class="ai-feature-list">
+                <div class="ai-feature-box">
+                    <i class="bi bi-lightning-charge"></i>
+                    <h4>استشارات لحظية</h4>
+                    <p>تشخيص قانوني مبدئي لحالتك في ثوانٍ معدودة.</p>
+                </div>
+                <div class="ai-feature-box">
+                    <i class="bi bi-file-earmark-code"></i>
+                    <h4>أتمتة العقود</h4>
+                    <p>صياغة العقود النمطية تلقائياً بناءً على معطياتك.</p>
+                </div>
+                <div class="ai-feature-box">
+                    <i class="bi bi-search"></i>
+                    <h4>بحث السوابق</h4>
+                    <p>البحث السريع في القوانين والتشريعات المحلية.</p>
+                </div>
+                <div class="ai-feature-box">
+                    <i class="bi bi-shield-check"></i>
+                    <h4>توجيه دقيق</h4>
+                    <p>يربطك بالمحامي المختص بقضيتك مباشرةً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 50px; background-color: var(--bg-body);"></div>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>

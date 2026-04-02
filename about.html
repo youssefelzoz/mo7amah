@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن المنصة | عدالة Tech</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           تنسيقات صفحة عن المنصة
+        ========================================= */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80') center/cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .page-title {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.8;
+        }
+
+        /* قسم قصتنا (Our Story) */
+        .story-section {
+            padding: 100px 0;
+            background-color: var(--bg-body);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 36px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+        }
+
+        .story-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .story-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 30px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            text-align: center;
+            z-index: 3;
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .story-badge span {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* قسم القيم الجوهرية (Core Values) */
+        .values-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 16px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .value-card:hover {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(15, 23, 42, 0.05);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* قسم الإحصائيات (Stats) */
+        .stats-banner {
+            background: linear-gradient(135deg, var(--primary-dark), #1e293b);
+            padding: 80px 0;
+            color: white;
+            position: relative;
+        }
+
+        .stats-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.05;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item h3 {
+            font-size: 50px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-family: 'Cairo', sans-serif;
+            direction: ltr;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* قسم دعوة لاتخاذ إجراء (CTA) */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background-color: var(--bg-body);
+        }
+
+        .cta-box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .cta-box h2 {
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .cta-box p {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 992px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .story-badge {
+                bottom: -20px;
+                right: 20px;
+                padding: 20px;
+                font-size: 20px;
+            }
+
+            .cta-box {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">عن منصة عدالة TECH</h1>
+            <p class="page-desc">نحن نؤمن بأن الوصول إلى العدالة يجب أن يكون سريعاً، شفافاً، ومتاحاً للجميع. تعرف على
+                قصتنا ورؤيتنا لمستقبل التكنولوجيا القانونية.</p>
+        </div>
+    </section>
+
+    <section class="story-section reveal">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <div class="badge"
+                        style="display: inline-block; background: rgba(212, 175, 55, 0.1); color: var(--accent-gold); padding: 5px 15px; border-radius: 50px; font-weight: 700; margin-bottom: 15px;">
+                        قصتنا ورؤيتنا</div>
+                    <h2>كيف بدأنا؟ ولماذا؟</h2>
+                    <p style="font-weight: 800;">في عالم يتسارع بفضل التكنولوجيا، لاحظنا أن القطاع القانوني لا يزال
+                        يعاني من البطء والتعقيد.
+                        الاستشارات تستغرق أياماً، والوصول إلى محامٍ متخصص وموثوق يتطلب الكثير من الجهد والبحث.</p>
+                    <p style="font-weight: 800;">من هنا وُلدت فكرة <strong style="color: #1e293b;">عدالة TECH</strong>.
+                        اجتمع نخبة من المحامين
+                        المتمرسين مع أفضل مهندسي
+                        البرمجيات (Frontend & Backend) لبناء نظام بيئي متكامل.</p>
+                    <p style="font-weight: 800;">استخدمنا أحدث تقنيات الذكاء الاصطناعي لتوفير استشارات فورية مبدئية،
+                        ووفرنا بنية تحتية مشفرة لضمان
+                        سرية المستندات، لنخلق تجربة قانونية رقمية لا مثيل لها في الشرق الأوسط.</p>
+                </div>
+                <div class="story-image-wrapper">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80"
+                            alt="Law and Tech">
+                    </div>
+                    <div class="story-badge">
+                        100%
+                        <span>ضمان السرية والأمان</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>قيمنا الجوهرية</h2>
+                <div class="divider"></div>
+                <p style="margin-top: 15px; color: #64748b;">المبادئ التي تقود عملنا وتضمن لك أفضل تجربة.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-shield-lock"></i></div>
+                    <h3>السرية المطلقة</h3>
+                    <p>نضع خصوصيتك في المقام الأول. جميع المحادثات والمستندات مشفرة بنظام End-to-End ولا يمكن لأحد غيرك
+                        أنت والمحامي الاطلاع عليها.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-lightning-charge"></i></div>
+                    <h3>السرعة والإنجاز</h3>
+                    <p>وقتك ثمين. من خلال دمج الذكاء الاصطناعي، نختصر ساعات من البحث لنوجهك للحل القانوني الصحيح في
+                        ثوانٍ معدودة.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-patch-check"></i></div>
+                    <h3>الشفافية والنزاهة</h3>
+                    <p>لا توجد رسوم خفية. أسعار الباقات والاستشارات واضحة، والمحامون مقيمون بشفافية من قبل عملاء
+                        حقيقيين.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-cpu"></i></div>
+                    <h3>الابتكار المستمر</h3>
+                    <p>نحن لا نتوقف عن التطوير. نقوم بتحديث خوارزمياتنا وأنظمتنا البرمجية يومياً لتواكب أحدث التغييرات
+                        التشريعية والتقنية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-banner reveal">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="5000">0</h3>
+                    <p>استشارة قانونية ناجحة</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="150">0</h3>
+                    <p>محامي ومستشار معتمد</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p>% نسبة رضا العملاء</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="24">0</h3>
+                    <p>ساعة عمل (AI) يومياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <div class="container">
+            <div class="cta-box">
+                <h2>كن جزءاً من مستقبل المحاماة</h2>
+                <p>سواء كنت تبحث عن استشارة قانونية سريعة لحماية أعمالك، أو كنت محامياً تبحث عن توسيع قاعدة عملائك
+                    رقمياً، مكانك هنا معنا.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="toggleChat()"><i class="bi bi-chat-dots"></i> تحدث مع المساعد
+                        الذكي</button>
+                    <a href="login.html" class="btn-outline"
+                        style="border: 2px solid var(--primary-dark); color: var(--primary-dark);"><i
+                            class="bi bi-briefcase"></i> انضم كمحامي</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.5 };
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText.replace('+', '');
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target + "+";
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => counterObserver.observe(counter));
+        });
+    </script>
+</body>
+
+</html>

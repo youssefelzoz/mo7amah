@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة القانونية الذكية | عدالة Tech</title>
+    <meta name="description"
+        content="عدالة TECH - المنصة القانونية الرقمية الأولى المدعومة بالذكاء الاصطناعي. استشارات فورية، صياغة عقود، وتوكيل أفضل المحامين المعتمدين.">
+    <meta name="keywords" content="محامي, استشارات قانونية, ذكاء اصطناعي قانوني, صياغة عقود, تأسيس شركات, عدالة">
+
+    <meta property="og:title" content="المنصة القانونية الذكية | عدالة Tech">
+    <meta property="og:description"
+        content="اربط أعمالك بأفضل المحامين واحصل على استشارات فورية بدعم من الذكاء الاصطناعي.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6094/6094401.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .section-bg-alt {
+            background-color: #ffffff;
+        }
+
+        .text-gold {
+            color: var(--accent-gold);
+        }
+
+        /* زرار الـ Outline الغامق (مخصوص للقسم الأبيض) */
+        .btn-outline-dark {
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary-dark);
+            background: transparent;
+            color: var(--primary-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        /* =========================================
+           قسم الأسعار والزرار
+        ========================================= */
+        .pricing-section {
+            padding: 100px 0;
+            background-color: var(--bg-body);
+        }
+
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .toggle-bg {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 50px;
+            position: relative;
+            padding: 4px;
+            display: inline-flex;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .toggle-btn {
+            width: 150px;
+            padding: 12px 0;
+            text-align: center;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 2;
+            position: relative;
+        }
+
+        .toggle-btn.active {
+            color: white;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            width: 150px;
+            background: var(--primary-dark);
+            border-radius: 50px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .toggle-bg[data-active="yearly"] .toggle-slider {
+            right: 4px;
+        }
+
+        .toggle-bg[data-active="semi"] .toggle-slider {
+            right: 154px;
+        }
+
+        .toggle-bg[data-active="monthly"] .toggle-slider {
+            right: 304px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: right;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.premium {
+            background: linear-gradient(135deg, var(--primary-dark), #1e293b);
+            color: white;
+            border: none;
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.premium:hover {
+            transform: translateY(-20px);
+        }
+
+        .plan-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .pricing-card.premium .plan-name {
+            color: var(--accent-gold);
+        }
+
+        .plan-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .plan-price-container {
+            margin-bottom: 30px;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary-dark);
+            display: inline-block;
+            transition: opacity 0.3s;
+        }
+
+        .pricing-card.premium .plan-price {
+            color: white;
+        }
+
+        .plan-currency {
+            font-size: 20px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .plan-duration {
+            font-size: 14px;
+            color: #94a3b8;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+
+        .plan-features li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .plan-features i {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-top: -2px;
+        }
+
+        .pricing-card.premium .plan-features i {
+            color: var(--accent-gold);
+        }
+
+        .pricing-card.premium .plan-features li {
+            color: #e2e8f0;
+        }
+
+        .btn-plan {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--primary-dark);
+            background: transparent;
+            color: var(--primary-dark);
+        }
+
+        .btn-plan:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .pricing-card.premium .btn-plan {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .pricing-card.premium .btn-plan:hover {
+            background: white;
+            border-color: white;
+            color: var(--primary-dark);
+        }
+
+        /* --- أقسام أخرى --- */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 30px 30px 0 var(--accent-gold);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            filter: grayscale(20%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-card i.quote {
+            font-size: 40px;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .user-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 24px;
+        }
+
+        @media (max-width: 992px) {
+            .pricing-card.premium {
+                transform: translateY(0);
+            }
+
+            .pricing-card.premium:hover {
+                transform: translateY(-5px);
+            }
+
+            .toggle-btn {
+                width: 100px;
+                font-size: 14px;
+                padding: 10px 0;
+            }
+
+            .toggle-slider {
+                width: 100px;
+            }
+
+            .toggle-bg[data-active="yearly"] .toggle-slider {
+                right: 4px;
+            }
+
+            .toggle-bg[data-active="semi"] .toggle-slider {
+                right: 104px;
+            }
+
+            .toggle-bg[data-active="monthly"] .toggle-slider {
+                right: 204px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge"><i class="bi bi-rocket-takeoff"></i> منصة المحاماة الرقمية الأولى في مصر</div>
+                <h1 class="hero-title">العدالة في عصر <span>الذكاء الاصطناعي</span></h1>
+                <p class="hero-desc">استشارات قانونية فورية، صياغة عقود احترافية، وتواصل مباشر مع نخبة المحامين. نوفر لك
+                    الوقت، الجهد، والأمان القانوني الكامل.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="toggleChat()"><i class="bi bi-chat-fill"></i> ابدأ استشارتك
+                        الآن</button>
+                    <a href="#plans" class="btn-outline">عرض باقات الاشتراك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-bar reveal">
+        <div class="container">
+            <h4>نظام مشفر بالكامل ومعتمد لحماية سرية الموكلين</h4>
+            <div class="trust-logos">
+                <i class="bi bi-shield-lock-fill" title="تشفير بنكي"></i>
+                <i class="bi bi-safe2-fill" title="حماية البيانات"></i>
+                <i class="bi bi-patch-check-fill" title="محامون معتمدون"></i>
+                <i class="bi bi-fingerprint" title="بصمة إلكترونية"></i>
+            </div>
+        </div>
+    </div>
+
+    <section id="services" class="section-padding section-bg-alt reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>خدماتنا القانونية المتكاملة</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-image">
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px;">
+                        <h4 class="text-gold"><i class="bi bi-cpu"></i> قوة الذكاء الاصطناعي</h4>
+                        <p style="color: #cbd5e1; font-size: 14px; margin-top: 15px;">نستخدم خوارزميات متطورة لتحليل
+                            آلاف القوانين في أجزاء من الثانية لنوفر لك أدق استشارة قانونية مبدئية.</p>
+                    </div>
+                </div>
+                <div class="info-content">
+                    <h3>كل ما تحتاجه في مكان واحد</h3>
+                    <ul class="info-list">
+                        <li><i class="bi bi-check2-circle text-gold"></i> <strong>الاستشارات الجنائية والمدنية:</strong>
+                            تغطية شاملة لكافة أنواع القضايا.</li>
+                        <li><i class="bi bi-check2-circle text-gold"></i> <strong>عقود الشركات والـ Startups:</strong>
+                            صياغة وتدقيق عقود التأسيس والاستثمار.</li>
+                        <li><i class="bi bi-check2-circle text-gold"></i> <strong>الأحوال الشخصية:</strong> قضايا الأسرة
+                            والمواريث بخصوصية تامة.</li>
+                        <li><i class="bi bi-check2-circle text-gold"></i> <strong>العلامات التجارية:</strong> حماية
+                            ملكيتك الفكرية وتسجيل علاماتك.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" class="pricing-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>باقات تناسب طموحك</h2>
+                <div class="divider"></div>
+                <p style="margin-top: 15px; color: #64748b;">وفر حتى 20% عند الاشتراك السنوي</p>
+            </div>
+
+            <div class="billing-toggle">
+                <div class="toggle-bg" id="toggleBg" data-active="monthly">
+                    <div class="toggle-slider"></div>
+                    <button class="toggle-btn" onclick="setBilling('yearly')">سنوي (توفير 20%)</button>
+                    <button class="toggle-btn" onclick="setBilling('semi')">نصف سنوي</button>
+                    <button class="toggle-btn active" onclick="setBilling('monthly')">شهري</button>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">الخطة الأساسية</h3>
+                    <p class="plan-desc">(المؤسسات الصغيرة والشركات الناشئة)</p>
+                    <div class="plan-price-container">
+                        <span class="plan-price" data-monthly="0" data-semi="0" data-yearly="0">0</span>
+                        <span class="plan-currency">ج.م</span>
+                        <span class="plan-duration" id="duration1">مجاناً للتجربة</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="bi bi-check-circle"></i> استشارة عبر الإنترنت مرة واحدة شهريًا</li>
+                        <li><i class="bi bi-check-circle"></i> وصول غير محدود للمكتبة الرقمية</li>
+                        <li><i class="bi bi-check-circle"></i> مراجعة العقود (حتى 3 عقود في الشهر)</li>
+                        <li><i class="bi bi-check-circle"></i> نماذج الاتفاقيات الأساسية</li>
+                    </ul>
+                    <button class="btn-plan" onclick="window.location.href='checkout.html?plan=basic'">البدء
+                        الآن</button>
+                </div>
+
+                <div class="pricing-card premium">
+                    <h3 class="plan-name">الخطة التجارية</h3>
+                    <p class="plan-desc" style="color: #cbd5e1;">(شركات في مرحلة النمو والازدهار)</p>
+                    <div class="plan-price-container">
+                        <span class="plan-price" data-monthly="2500" data-semi="13500" data-yearly="24000">2,500</span>
+                        <span class="plan-currency" style="color: var(--accent-gold);">ج.م</span>
+                        <span class="plan-duration" id="duration2" style="color: #cbd5e1;">تدفع شهرياً</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="bi bi-check-circle-fill"></i> استشارات غير محدودة عبر الذكاء الاصطناعي</li>
+                        <li><i class="bi bi-check-circle-fill"></i> تأسيس الشركات عبر الإنترنت</li>
+                        <li><i class="bi bi-check-circle-fill"></i> صياغة العقود (خصم 70% على الرسوم)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> أتمتة المستندات (قوالب قياسية مخصصة)</li>
+                        <li><i class="bi bi-check-circle-fill"></i> دعم أولوية (خلال 24 ساعة)</li>
+                    </ul>
+                    <button class="btn-plan" onclick="window.location.href='checkout.html?plan=premium'">اشترك
+                        الآن</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="plan-name">الخطة المؤسسية</h3>
+                    <p class="plan-desc">(الشركات الكبرى والقابضة)</p>
+                    <div class="plan-price-container">
+                        <span class="plan-price" data-monthly="8000" data-semi="45000" data-yearly="80000">8,000</span>
+                        <span class="plan-currency">ج.م</span>
+                        <span class="plan-duration" id="duration3">تدفع شهرياً</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="bi bi-check-circle"></i> كل ما في الخطة التجارية</li>
+                        <li><i class="bi bi-check-circle"></i> فريق قانوني مخصص لحسابك</li>
+                        <li><i class="bi bi-check-circle"></i> صياغة ومراجعة غير محدودة للعقود</li>
+                        <li><i class="bi bi-check-circle"></i> إدارة الامتثال العمالي وتأمينات الموظفين</li>
+                        <li><i class="bi bi-check-circle"></i> تكامل API مع الأنظمة المؤسسية</li>
+                    </ul>
+                    <button class="btn-plan" onclick="window.location.href='checkout.html?plan=enterprise'">اشترك
+                        الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding section-bg-alt reveal">
+        <div class="container">
+            <div class="about-section">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80"
+                        alt="Legal Team">
+                </div>
+                <div class="about-content">
+                    <h2 style="font-family: Cairo; font-size: 36px; margin-bottom: 20px;">عن منصة <span
+                            class="text-gold">عدالة TECH</span></h2>
+                    <p>نحن فريق من القانونيين والمبرمجين المصريين، نؤمن بأن التكنولوجيا هي المفتاح لتحقيق العدالة
+                        الناجزة.</p>
+                    <p style="margin-top: 20px;">نعمل كحلقة وصل ذكية تضمن للمحامي بيئة عمل متطورة، وللعميل خدمة سريعة
+                        وموثوقة بعيداً عن التعقيدات الروتينية، مع التزام تام بقوانين ولوائح نقابة المحامين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>ماذا يقول عملاؤنا؟</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="bi bi-quote quote"></i>
+                    <p>"الذكاء الاصطناعي في المنصة وفر عليا ساعات من البحث. الرد كان دقيق جداً ووجهني للمحامي الصح في
+                        أقل من دقيقة."</p>
+                    <div class="user-info">
+                        <div class="user-img"><i class="bi bi-person"></i></div>
+                        <div>
+                            <h5 style="margin:0; color: var(--primary-dark);">أحمد ممدوح</h5><small
+                                style="color: #64748b;">صاحب شركة تجارية</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="bi bi-quote quote"></i>
+                    <p>"بصراحة، تجربة ممتازة. صياغة العقود دقيقة جداً والمحامين اللي اتعاملت معاهم قمة في الاحترافية
+                        والالتزام."</p>
+                    <div class="user-info">
+                        <div class="user-img"><i class="bi bi-person"></i></div>
+                        <div>
+                            <h5 style="margin:0; color: var(--primary-dark);">سارة علي</h5><small
+                                style="color: #64748b;">رائدة أعمال</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal section-bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>الأسئلة الشائعة</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="faq-container" style="max-width: 800px; margin: 0 auto;">
+
+                <div class="faq-item">
+                    <button class="faq-question">هل يمكنني تجربة المنصة مجاناً؟ <i
+                            class="bi bi-chevron-down faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>نعم، يمكنك الدردشة مع المساعد القانوني الذكي والحصول على توجيه قانوني مبدئي مجاناً تماماً
+                            بمجرد الضغط على زر الشات.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">كيف يتم ضمان كفاءة المحامين؟ <i
+                            class="bi bi-chevron-down faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>نقوم بمراجعة بطاقة النقابة وتخصص كل محامي يدوياً، كما نعتمد نظام تقييمات العملاء الشفاف لضمان
+                            أعلى مستوى من الجودة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">هل بياناتي ومستنداتي القانونية آمنة على المنصة؟ <i
+                            class="bi bi-chevron-down faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>بالتأكيد، نحن نستخدم بروتوكولات تشفير بنكية (End-to-End Encryption) لحماية كافة المراسلات
+                            والمستندات المرفوعة، ولا يتم مشاركتها إلا مع المحامي الموكل.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">كيف يمكنني توكيل محامي للترافع في قضيتي؟ <i
+                            class="bi bi-chevron-down faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>بعد الاستشارة المبدئية، يمكنك اختيار المحامي المناسب من "دليل المحامين"، وسداد الرسوم عبر
+                            المنصة، ليتم فتح قناة اتصال مباشرة لتوقيع التوكيل وبدء الإجراءات.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="help.html" class="btn-outline-dark">
+                        المزيد من الأسئلة الشائعة <i class="bi bi-arrow-left-short" style="font-size: 20px;"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // استرجاع نظام الدفع من LocalStorage، والافتراضي شهري
+            const savedBilling = localStorage.getItem('adala_billing_cycle') || 'monthly';
+            // استدعاء الدالة بدون أنيميشن بطيء في أول تحميل
+            setBilling(savedBilling, true);
+        });
+
+        // دالة تغيير الأسعار
+        function setBilling(cycle, isInitialLoad = false) {
+            // حفظ الاختيار
+            localStorage.setItem('adala_billing_cycle', cycle);
+
+            const toggleBg = document.getElementById('toggleBg');
+            const buttons = toggleBg.querySelectorAll('.toggle-btn');
+
+            toggleBg.setAttribute('data-active', cycle);
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                // تفعيل الزرار المطابق للاختيار
+                if (btn.getAttribute('onclick').includes(cycle)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const prices = document.querySelectorAll('.plan-price');
+            const durations = [document.getElementById('duration1'), document.getElementById('duration2'), document.getElementById('duration3')];
+
+            prices.forEach((priceElement) => {
+                if (!isInitialLoad) priceElement.style.opacity = 0; // إخفاء فقط لو ده ضغطة زرار مش تحميل صفحة
+
+                setTimeout(() => {
+                    const newValue = priceElement.getAttribute(`data-${cycle}`);
+                    priceElement.innerText = newValue !== "0" ? Number(newValue).toLocaleString('en-US') : "0";
+                    if (!isInitialLoad) priceElement.style.opacity = 1;
+                }, isInitialLoad ? 0 : 200);
+            });
+
+            setTimeout(() => {
+                let durationText = cycle === 'monthly' ? 'تدفع شهرياً' : (cycle === 'semi' ? 'تدفع كل 6 أشهر' : 'تدفع سنوياً');
+                if (cycle === 'monthly') {
+                    durations[0].innerText = "مجاناً للتجربة";
+                    durations[1].innerText = durationText;
+                    durations[2].innerText = durationText;
+                } else {
+                    durations[0].innerText = durationText;
+                    durations[1].innerText = durationText;
+                    durations[2].innerText = durationText;
+                }
+            }, isInitialLoad ? 0 : 200);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكتبة القانونية الرقمية | عدالة Tech</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           تنسيقات صفحة المكتبة الرقمية
+        ========================================= */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), #1e293b);
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '\F471';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: 5%;
+            top: 10%;
+            font-size: 200px;
+            color: rgba(255, 255, 255, 0.03);
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+
+        .page-title {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.8;
+        }
+
+        /* شريط البحث والفلترة */
+        .library-controls {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lib-search {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .lib-search i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 20px;
+        }
+
+        .lib-search input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            outline: none;
+            background: #f8fafc;
+            transition: var(--transition);
+        }
+
+        .lib-search input:focus {
+            border-color: var(--accent-gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .lib-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .lib-filter-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            background: #f1f5f9;
+            color: #64748b;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lib-filter-btn.active,
+        .lib-filter-btn:hover {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        /* شبكة الملفات */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* كارت الملف */
+        .doc-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUP 0.5s ease forwards;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border-color: var(--accent-gold);
+        }
+
+        /* أيقونة نوع الملف */
+        .doc-icon-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .icon-word {
+            background: rgba(43, 87, 154, 0.1);
+            color: #2b579a;
+        }
+
+        .icon-pdf {
+            background: rgba(223, 42, 42, 0.1);
+            color: #df2a2a;
+        }
+
+        /* بادج الـ Premium */
+        .premium-badge {
+            background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
+            color: var(--primary-dark);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .doc-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .doc-desc {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* معلومات الملف والزرار */
+        .doc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .doc-meta {
+            font-size: 12px;
+            color: #94a3b8;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-download {
+            background: #f8fafc;
+            color: var(--primary-dark);
+            border: 1px solid #cbd5e1;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .doc-card:hover .btn-download {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-download.locked {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .doc-card:hover .btn-download.locked {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .lib-filters {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .lib-filter-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">المكتبة القانونية الرقمية</h1>
+            <p class="page-desc">آلاف النماذج، العقود، التشريعات، والسوابق القضائية المحدثة باستمرار. حمل ما تحتاجه
+                بضغطة زر لدعم مسيرتك المهنية.</p>
+        </div>
+    </section>
+
+    <section class="section-padding" style="padding-top: 0; background-color: var(--bg-body); min-height: 70vh;">
+        <div class="container">
+
+            <div class="library-controls reveal">
+                <div class="lib-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="libSearchInput"
+                        placeholder="ابحث باسم العقد، رقم القانون، أو الكلمة الدلالية...">
+                </div>
+
+                <div class="lib-filters">
+                    <button class="lib-filter-btn active" data-filter="all"><i class="bi bi-collection"></i>
+                        الكل</button>
+                    <button class="lib-filter-btn" data-filter="contracts"><i class="bi bi-file-earmark-text"></i> نماذج
+                        وعقود</button>
+                    <button class="lib-filter-btn" data-filter="laws"><i class="bi bi-book"></i> تشريعات
+                        وقوانين</button>
+                    <button class="lib-filter-btn" data-filter="cases"><i class="bi bi-bank"></i> سوابق قضائية</button>
+                </div>
+            </div>
+
+            <div class="documents-grid reveal" id="docsGrid">
+
+                <div class="doc-card" data-category="contracts" data-name="عقد تأسيس شركة ذات مسؤولية محدودة">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-word"><i class="bi bi-file-earmark-word-fill"></i></div>
+                    </div>
+                    <h3 class="doc-title">نموذج عقد تأسيس شركة ذات مسؤولية محدودة (L.L.C)</h3>
+                    <p class="doc-desc">نموذج معتمد ومطابق لأحدث تعديلات هيئة الاستثمار، جاهز لتعبئة البيانات والطباعة.
+                    </p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">Word DOCX • 45 KB</span>
+                        <button class="btn-download" onclick="downloadFile('عقد تأسيس شركة')" title="تحميل"><i
+                                class="bi bi-cloud-arrow-down-fill"></i></button>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-category="laws" data-name="قانون العمل المصري الجديد">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-pdf"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                    </div>
+                    <h3 class="doc-title">مشروع قانون العمل المصري الجديد 2026</h3>
+                    <p class="doc-desc">النسخة النهائية من مشروع القانون شاملة التعديلات الخاصة بحقوق العمال وإجراءات
+                        الفصل.</p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">PDF • 2.1 MB</span>
+                        <button class="btn-download" onclick="downloadFile('قانون العمل')" title="تحميل"><i
+                                class="bi bi-cloud-arrow-down-fill"></i></button>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-category="contracts" data-name="صحيفة دعوى صحة ونفاذ">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-word"><i class="bi bi-file-earmark-word-fill"></i></div>
+                        <div class="premium-badge"><i class="bi bi-star-fill"></i> خطة تجارية</div>
+                    </div>
+                    <h3 class="doc-title">صحيفة دعوى صحة ونفاذ عقد بيع ابتدائي</h3>
+                    <p class="doc-desc">صيغة قانونية احترافية لرفع دعوى صحة ونفاذ، شاملة الأسانيد القانونية والأحكام
+                        المتعلقة.</p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">Word DOCX • 30 KB</span>
+                        <button class="btn-download locked" onclick="premiumAlert()" title="مغلق"><i
+                                class="bi bi-lock-fill"></i></button>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-category="cases" data-name="أحكام محكمة النقض مدني">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-pdf"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                        <div class="premium-badge"><i class="bi bi-star-fill"></i> خطة تجارية</div>
+                    </div>
+                    <h3 class="doc-title">موسوعة أحكام محكمة النقض (مدني - 2025)</h3>
+                    <p class="doc-desc">تجميعة شاملة لأهم المبادئ القانونية والأحكام الصادرة عن الدوائر المدنية لعام
+                        2025.</p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">PDF • 5.4 MB</span>
+                        <button class="btn-download locked" onclick="premiumAlert()" title="مغلق"><i
+                                class="bi bi-lock-fill"></i></button>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-category="contracts" data-name="عقد إيجار تجاري">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-word"><i class="bi bi-file-earmark-word-fill"></i></div>
+                    </div>
+                    <h3 class="doc-title">صيغة عقد إيجار محل تجاري (خاضع للقانون الجديد)</h3>
+                    <p class="doc-desc">عقد إيجار يحفظ حقوق المالك والمستأجر، متضمن شروط الزيادة السنوية والفسخ.</p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">Word DOCX • 25 KB</span>
+                        <button class="btn-download" onclick="downloadFile('عقد إيجار')" title="تحميل"><i
+                                class="bi bi-cloud-arrow-down-fill"></i></button>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-category="laws" data-name="قانون الشركات رقم 159">
+                    <div class="doc-icon-wrapper">
+                        <div class="doc-icon icon-pdf"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                    </div>
+                    <h3 class="doc-title">قانون الشركات رقم 159 لسنة 1981 ولائحته التنفيذية</h3>
+                    <p class="doc-desc">النسخة المحدثة من قانون الشركات المساهمة والتوصية بالأسهم والشركات ذات المسؤولية
+                        المحدودة.</p>
+                    <div class="doc-footer">
+                        <span class="doc-meta">PDF • 3.2 MB</span>
+                        <button class="btn-download" onclick="downloadFile('قانون الشركات')" title="تحميل"><i
+                                class="bi bi-cloud-arrow-down-fill"></i></button>
+                    </div>
+                </div>
+
+                <div id="noDocsFound"
+                    style="display: none; grid-column: 1 / -1; text-align: center; padding: 40px; background: white; border-radius: 16px; border: 1px dashed #cbd5e1;">
+                    <i class="bi bi-folder-x" style="font-size: 50px; color: #cbd5e1;"></i>
+                    <h3 style="color: var(--primary-dark); margin-top: 15px;">لا توجد ملفات تطابق بحثك</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"
+        style="position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px;">
+    </div>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('libSearchInput');
+            const filterBtns = document.querySelectorAll('.lib-filter-btn');
+            const docCards = document.querySelectorAll('.doc-card');
+            const noResults = document.getElementById('noDocsFound');
+
+            let activeCategory = 'all';
+
+            // دالة الفلترة المدمجة (بحث + تصنيفات)
+            function filterLibrary() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                docCards.forEach(card => {
+                    const title = card.getAttribute('data-name').toLowerCase();
+                    const category = card.getAttribute('data-category');
+
+                    const matchesSearch = title.includes(searchTerm);
+                    const matchesCategory = (activeCategory === 'all' || category === activeCategory);
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            // تشغيل الفلترة عند الكتابة
+            searchInput.addEventListener('input', filterLibrary);
+
+            // تشغيل الفلترة عند اختيار تصنيف
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.getAttribute('data-filter');
+                    filterLibrary();
+                });
+            });
+        });
+
+        // دوال الإشعارات (التحميل والقفل)
+        function downloadFile(fileName) {
+            const container = document.getElementById('toastContainer');
+            const toastHTML = `
+                <div class="toast" style="min-width: 300px; background: white; border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; border-right: 4px solid #25D366; font-family: 'Tajawal', sans-serif; animation: slideIn 0.4s forwards;">
+                    <i class="bi bi-cloud-check-fill" style="font-size: 24px; color: #25D366;"></i>
+                    <div>
+                        <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 3px; font-family: 'Cairo', sans-serif;">بدأ التحميل</h4>
+                        <p style="font-size: 13px; color: #64748b; margin: 0;">جاري تحميل ${fileName}</p>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', toastHTML);
+            removeToast(container.lastElementChild);
+        }
+
+        function premiumAlert() {
+            const container = document.getElementById('toastContainer');
+            const toastHTML = `
+                <div class="toast" style="min-width: 300px; background: white; border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; border-right: 4px solid #f59e0b; font-family: 'Tajawal', sans-serif; animation: slideIn 0.4s forwards;">
+                    <i class="bi bi-lock-fill" style="font-size: 24px; color: #f59e0b;"></i>
+                    <div>
+                        <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 3px; font-family: 'Cairo', sans-serif;">محتوى مدفوع</h4>
+                        <p style="font-size: 13px; color: #64748b; margin: 0;">يرجى ترقية حسابك للخطة التجارية لتحميل هذا الملف.</p>
+                        <a href="index.html#plans" style="font-size: 12px; color: var(--accent-gold); font-weight: bold; margin-top: 5px; display: inline-block;">ترقية الحساب الآن</a>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', toastHTML);
+            removeToast(container.lastElementChild, 5000);
+        }
+
+        function removeToast(element, time = 3000) {
+            setTimeout(() => {
+                element.style.animation = 'slideOut 0.4s forwards';
+                setTimeout(() => element.remove(), 400);
+            }, time);
+        }
+    </script>
+
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(120%);
+            }
+        }
+    </style>
+</body>
+
+</html>

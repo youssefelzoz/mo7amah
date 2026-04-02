@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل المحامين | عدالة Tech</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* هيدر الصفحة الداخلي */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* شريط الفلترة (Search & Filter) */
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: -45px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter-input,
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+            background-color: #f8fafc;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background-color: white;
+        }
+
+        /* شبكة المحامين (Cards Grid) */
+        .lawyers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        /* كارت المحامي */
+        .lawyer-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+            text-align: center;
+            padding-bottom: 25px;
+            position: relative;
+            animation: fadeInUP 0.5s ease forwards;
+        }
+
+        .lawyer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .lawyer-card-header {
+            background: linear-gradient(to right, #f8fafc, #e2e8f0);
+            height: 100px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .lawyer-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: -55px auto 0;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .badge-verified {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            background: #25D366;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .lawyer-body {
+            padding: 20px 20px 0;
+        }
+
+        .lawyer-name {
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .lawyer-spec {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .lawyer-rating {
+            color: #f59e0b;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .lawyer-rating span {
+            color: #64748b;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .lawyer-stats {
+            display: flex;
+            justify-content: space-evenly;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 0;
+            margin-bottom: 25px;
+            background-color: #fafafa;
+        }
+
+        .stat-box h5 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 0;
+            font-weight: 700;
+        }
+
+        .stat-box p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .btn-book {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-dark);
+            padding: 10px 0;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            width: 85%;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-book:hover {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border-color: var(--primary-dark);
+        }
+
+        /* رسالة عدم وجود نتائج */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            width: 100%;
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 16px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .no-results i {
+            font-size: 60px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .no-results h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #64748b;
+        }
+
+        /* قسم الإرشادات */
+        .guidelines-section {
+            background-color: var(--white);
+            padding: 80px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .guide-card {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .guide-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .guide-content h4 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .guide-content p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .filter-input,
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">دليل المحامين والمستشارين</h1>
+            <p class="page-desc">ابحث، قارن، وتواصل مع نخبة من أفضل المحامين المعتمدين في كافة التخصصات القانونية بضغطة
+                زر.</p>
+        </div>
+    </section>
+
+    <section class="section-padding" style="padding-top: 0; background-color: var(--bg-body);">
+        <div class="container">
+
+            <div class="filter-section reveal" id="filterSection">
+                <input type="text" id="searchInput" class="filter-input"
+                    placeholder="🔍 ابحث بالاسم، الكلمات الدلالية...">
+
+                <select id="specFilter" class="filter-select">
+                    <option value="all">⚖️ جميع التخصصات</option>
+                    <option value="criminal">قضايا جنائية</option>
+                    <option value="civil">قانون مدني وتجاري</option>
+                    <option value="corporate">تأسيس شركات</option>
+                    <option value="family">أحوال شخصية (أسرة)</option>
+                    <option value="labor">قضايا عمالية</option>
+                </select>
+
+                <select id="locFilter" class="filter-select">
+                    <option value="all">📍 جميع الفروع (الموقع)</option>
+                    <option value="cairo">القاهرة</option>
+                    <option value="giza">الجيزة</option>
+                    <option value="alex">الإسكندرية</option>
+                    <option value="online">أونلاين (عن بعد)</option>
+                </select>
+            </div>
+
+            <div class="lawyers-grid reveal" id="lawyersGrid">
+
+                <div class="no-results" id="noResults">
+                    <i class="bi bi-search"></i>
+                    <h3>لم نتمكن من العثور على محامي بهذه المواصفات</h3>
+                    <p>حاول استخدام كلمات بحث مختلفة أو تغيير التخصص والموقع.</p>
+                </div>
+
+                <div class="lawyer-card" data-name="مصطفى الشافعي" data-spec="civil" data-loc="cairo">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified" title="موثق"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. مصطفى الشافعي</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> قانون مدني وتجاري</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-half"></i> <span>(4.8)</span></div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>15</h5>
+                                <p>سنة خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>القاهرة</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$50</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="سارة عثمان" data-spec="corporate" data-loc="giza">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">د. سارة عثمان</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> تأسيس شركات</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i> <span>(5.0)</span></div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>10</h5>
+                                <p>سنوات خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>الجيزة</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$75</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="كريم عبد الرحمن" data-spec="family" data-loc="alex">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i></div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. كريم عبد الرحمن</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> أحوال شخصية (أسرة)</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                            <span>(4.2)</span>
+                        </div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>7</h5>
+                                <p>سنوات خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>الإسكندرية</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$30</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="محمود حسن" data-spec="criminal" data-loc="cairo">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. محمود حسن</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> قضايا جنائية</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-half"></i> <span>(4.7)</span></div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>20</h5>
+                                <p>سنة خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>القاهرة</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$100</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="نورهان طارق" data-spec="labor" data-loc="online">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. نورهان طارق</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> قضايا عمالية</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i> <span>(4.9)</span></div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>8</h5>
+                                <p>سنوات خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>أونلاين</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$40</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="أحمد عز الدين" data-spec="criminal" data-loc="alex">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i></div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. أحمد عز الدين</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> قضايا جنائية</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+                            <span>(3.8)</span>
+                        </div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>5</h5>
+                                <p>سنوات خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>الإسكندرية</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$25</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="ليلى منصور" data-spec="corporate" data-loc="cairo">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. ليلى منصور</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> تأسيس شركات وعقود</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>12</h5>
+                                <p>سنة خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>القاهرة</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$60</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+                <div class="lawyer-card" data-name="طارق النشار" data-spec="civil" data-loc="online">
+                    <div class="lawyer-card-header"></div>
+                    <div class="lawyer-avatar"><i class="bi bi-person-fill"></i>
+                        <div class="badge-verified"><i class="bi bi-check"></i></div>
+                    </div>
+                    <div class="lawyer-body">
+                        <h3 class="lawyer-name">أ. طارق النشار</h3>
+                        <p class="lawyer-spec"><i class="bi bi-briefcase text-gold"></i> قانون مدني وتجاري</p>
+                        <div class="lawyer-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i> <span>(4.9)</span></div>
+                        <div class="lawyer-stats">
+                            <div class="stat-box">
+                                <h5>18</h5>
+                                <p>سنة خبرة</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>أونلاين</h5>
+                                <p>الموقع</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>$50</h5>
+                                <p>الاستشارة</p>
+                            </div>
+                        </div>
+                        <button class="btn-book"><i class="bi bi-calendar2-check"></i> حجز استشارة</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="guidelines-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>إرشادات هامة قبل حجز استشارتك</h2>
+                <div class="divider"></div>
+                <p style="color: #64748b; margin-top: 15px;">نضمن لك تجربة قانونية سلسة وآمنة باتباع هذه الخطوات
+                    البسيطة.</p>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <div class="guide-icon"><i class="bi bi-robot"></i></div>
+                    <div class="guide-content">
+                        <h4>1. اسأل المساعد الذكي أولاً</h4>
+                        <p>قبل حجز موعد مدفوع، ننصحك بطرح مشكلتك على بوت الذكاء الاصطناعي المجاني ليوجهك للتخصص الدقيق
+                            الذي تحتاجه قضيتك.</p>
+                    </div>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon"><i class="bi bi-folder2-open"></i></div>
+                    <div class="guide-content">
+                        <h4>2. جهز مستنداتك مسبقاً</h4>
+                        <p>لضمان الاستفادة القصوى من وقت الاستشارة، قم بتصوير أو سحب جميع الأوراق والمستندات المتعلقة
+                            بالمشكلة ضوئياً بصيغة PDF.</p>
+                    </div>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div class="guide-content">
+                        <h4>3. تواصل عبر المنصة فقط</h4>
+                        <p>حفاظاً على سرية معلوماتك وضماناً لحقوقك المالية، يرجى إجراء كافة المحادثات ورفع المستندات عبر
+                            نظام الرسائل الآمن الخاص بالمنصة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const specFilter = document.getElementById('specFilter');
+            const locFilter = document.getElementById('locFilter');
+            const lawyerCards = document.querySelectorAll('.lawyer-card');
+            const noResults = document.getElementById('noResults');
+
+            // 1. استرجاع الفلاتر من LocalStorage
+            searchInput.value = localStorage.getItem('adala_filter_search') || '';
+            specFilter.value = localStorage.getItem('adala_filter_spec') || 'all';
+            locFilter.value = localStorage.getItem('adala_filter_loc') || 'all';
+
+            // دالة الفلترة
+            function filterLawyers() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const selectedSpec = specFilter.value;
+                const selectedLoc = locFilter.value;
+                let visibleCount = 0;
+
+                // حفظ القيم الجديدة في LocalStorage
+                localStorage.setItem('adala_filter_search', searchTerm);
+                localStorage.setItem('adala_filter_spec', selectedSpec);
+                localStorage.setItem('adala_filter_loc', selectedLoc);
+
+                lawyerCards.forEach(card => {
+                    const name = card.getAttribute('data-name').toLowerCase();
+                    const spec = card.getAttribute('data-spec');
+                    const loc = card.getAttribute('data-loc');
+
+                    const matchesSearch = name.includes(searchTerm);
+                    const matchesSpec = (selectedSpec === 'all' || spec === selectedSpec);
+                    const matchesLoc = (selectedLoc === 'all' || loc === selectedLoc);
+
+                    if (matchesSearch && matchesSpec && matchesLoc) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+
+            // 2. تشغيل الفلترة عند أول تحميل للصفحة (عشان يطبق الداتا المحفوظة)
+            filterLawyers();
+
+            // 3. تفعيل الفلترة عند التغيير
+            searchInput.addEventListener('input', filterLawyers);
+            specFilter.addEventListener('change', filterLawyers);
+            locFilter.addEventListener('change', filterLawyers);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز المساعدة وآلية العمل | عدالة Tech</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-search {
+            max-width: 600px;
+            margin: 40px auto 0;
+            position: relative;
+        }
+
+        .help-search input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            outline: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .help-search button {
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 50px;
+            padding: 0 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .help-search button:hover {
+            background: var(--white);
+        }
+
+        /* =========================================
+           قسم آلية العمل المدمج
+        ========================================= */
+        .how-it-works-merged {
+            background-color: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #e2e8f0;
+        }
+
+        .steps-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .steps-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 10%;
+            width: 80%;
+            height: 2px;
+            background: dashed 2px #cbd5e1;
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: white;
+            padding: 0 10px;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-item h3 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .step-item p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* أقسام المساعدة (Categories) */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .cat-icon {
+            width: 70px;
+            height: 70px;
+            background: #f8fafc;
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .cat-icon {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* تجميع الأسئلة الشائعة */
+        .faq-group {
+            margin-bottom: 50px;
+        }
+
+        .faq-group-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 24px;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-group-title i {
+            color: var(--accent-gold);
+        }
+
+        /* قسم التواصل والدعم الفني */
+        .contact-section {
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: 24px;
+            padding: 60px;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info h3 {
+            font-size: 32px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .contact-methods li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .contact-methods i {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 20px;
+        }
+
+        /* نموذج المراسلة */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            color: var(--primary-dark);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-form h4 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            background: white;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        @media (max-width: 992px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .steps-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .steps-wrapper::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">كيف يمكننا مساعدتك؟</h1>
+            <p class="page-desc">تعرف على كيفية عمل المنصة، تصفح قاعدة المعرفة، أو تواصل مع الدعم الفني مباشرة.</p>
+
+            <div class="help-search reveal">
+                <input type="text" placeholder="ابحث عن سؤالك هنا (مثال: طريقة استرجاع الأموال)...">
+                <button>بحث</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal">
+        <div class="how-it-works-merged">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <h2>دليلك السريع: كيف تعمل منصة عدالة؟</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="steps-wrapper">
+                <div class="step-item">
+                    <div class="step-number"><i class="bi bi-robot"></i></div>
+                    <h3>1. التشخيص الذكي</h3>
+                    <p>تحدث مع البوت العائم، اشرح مشكلتك بلغتك العادية، وسيقوم البوت بتكييفها قانونياً وتحديد تخصصك
+                        الدقيق.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number"><i class="bi bi-diagram-3"></i></div>
+                    <h3>2. اختيار الخدمة</h3>
+                    <p>بناءً على تحليلات الذكاء الاصطناعي، سيقترح النظام الخدمة والمحامي الأنسب لك لتوفير وقتك ومجهودك.
+                    </p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number"><i class="bi bi-credit-card-fill"></i></div>
+                    <h3>3. الدفع والتنفيذ</h3>
+                    <p>سدد الرسوم بأمان عبر بواباتنا ليتم فتح قناة اتصال مباشرة (شات/فيديو) مع المحامي المعتمد لحل
+                        قضيتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-header" style="margin-top: 80px; margin-bottom: 20px;">
+            <h2>تصفح حسب الموضوع</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="categories-grid reveal">
+            <div class="category-card" onclick="scrollToSection('ai-faq')">
+                <div class="cat-icon"><i class="bi bi-robot"></i></div>
+                <h3>الذكاء الاصطناعي</h3>
+                <p>أسئلة حول كيفية عمل البوت ودقته.</p>
+            </div>
+            <div class="category-card" onclick="scrollToSection('payments-faq')">
+                <div class="cat-icon"><i class="bi bi-credit-card"></i></div>
+                <h3>المدفوعات</h3>
+                <p>طرق الدفع، الفواتير، الاسترجاع.</p>
+            </div>
+            <div class="category-card" onclick="scrollToSection('account-faq')">
+                <div class="cat-icon"><i class="bi bi-person-badge"></i></div>
+                <h3>إدارة الحساب</h3>
+                <p>كلمة المرور، والبيانات الشخصية.</p>
+            </div>
+            <div class="category-card" onclick="scrollToSection('lawyers-faq')">
+                <div class="cat-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>للمحامين</h3>
+                <p>شروط الانضمام وتوثيق الحساب.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding section-bg-alt" style="margin-top: 60px;">
+        <div class="container">
+            <div class="faq-container" style="max-width: 900px; margin: 0 auto;">
+
+                <div class="faq-group reveal" id="ai-faq">
+                    <h2 class="faq-group-title"><i class="bi bi-robot"></i> الذكاء الاصطناعي والاستشارات</h2>
+                    <div class="faq-item">
+                        <button class="faq-question">هل يعتمد المساعد الذكي على قوانين دقيقة؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>نعم، تم تدريب محرك الذكاء الاصطناعي الخاص بنا (RAG) على أحدث التشريعات والسوابق القضائية
+                                المحلية لضمان دقة الإجابة المبدئية.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل يغني المساعد الذكي عن توكيل محامٍ؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>لا. المساعد الذكي يقدم "توجيه مبدئي" وتكييف قانوني لحالتك، لكن كتابة المذكرات والتمثيل
+                                أمام القضاء يتطلب توكيل محامٍ بشري معتمد من المنصة.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل المحادثات مع البوت سرية ومحفوظة؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>بالتأكيد، جميع محادثاتك مع المساعد الذكي مشفرة (End-to-End) ولا يمكن لأي طرف ثالث الاطلاع
+                                عليها، وتستخدم فقط لتحسين تجربتك وتوجيهك.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-group reveal" id="payments-faq">
+                    <h2 class="faq-group-title"><i class="bi bi-credit-card"></i> المدفوعات والاشتراكات</h2>
+                    <div class="faq-item">
+                        <button class="faq-question">ما هي طرق الدفع المتاحة على المنصة؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>نقبل الدفع عبر جميع البطاقات الائتمانية (Visa / Mastercard)، بالإضافة إلى المحافظ
+                                الإلكترونية، وخدمات الدفع المحلي (مثل فوري وإنستاباي في مصر).</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">ما هي سياسة استرجاع الأموال (Refund Policy)؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>نضمن حقوقك بالكامل؛ يمكنك استرداد كامل المبلغ المدفوع للاستشارة إذا لم يقم المحامي بالرد
+                                عليك خلال الوقت المحدد (24 ساعة).</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل يتم تجديد اشتراكات الشركات تلقائياً؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>نعم، يتم تجديد الباقات الشهرية والسنوية تلقائياً لضمان عدم انقطاع الخدمة، ويمكنك إيقاف
+                                التجديد التلقائي في أي وقت من إعدادات حسابك.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-group reveal" id="account-faq">
+                    <h2 class="faq-group-title"><i class="bi bi-person-badge"></i> إدارة الحساب (للعملاء)</h2>
+                    <div class="faq-item">
+                        <button class="faq-question">نسيت كلمة المرور الخاصة بي، ماذا أفعل؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>يمكنك الضغط على "نسيت كلمة المرور" في صفحة الدخول، وإدخال بريدك الإلكتروني أو رقم هاتفك
+                                لتصلك رسالة تحتوي على رابط إعادة التعيين بأمان.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل يمكنني حذف حسابي وجميع بياناتي من المنصة؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>نعم، التزاماً منا بقوانين الخصوصية، يمكنك تقديم طلب "حذف الحساب" من لوحة التحكم، وسيتم
+                                محو بياناتك ومستنداتك نهائياً من خوادمنا.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-group reveal" id="lawyers-faq">
+                    <h2 class="faq-group-title"><i class="bi bi-briefcase"></i> بوابة المحامين (لمزودي الخدمة)</h2>
+                    <div class="faq-item">
+                        <button class="faq-question">كيف يمكنني التسجيل كمحامٍ على المنصة؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>عبر التوجه إلى "بوابة المحامين" والضغط على "إنشاء حساب". سيُطلب منك رفع صورة كارنيه
+                                النقابة ساري المفعول، وسيرتك الذاتية. تقوم الإدارة القانونية بمراجعة طلبك خلال 48 ساعة.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">كيف أحصل على مستحقاتي ومقابل الاستشارات؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>يتم تحويل قيمة الاستشارات إلى "محفظتك الرقمية" داخل لوحة التحكم بعد انتهاء الجلسة مع
+                                العميل. يمكنك طلب سحب الرصيد إلى حسابك البنكي أو محفظتك الإلكترونية، وتتم التسوية
+                                أسبوعياً.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل هناك رسوم تسجيل للمحامين؟ <i
+                                class="bi bi-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer">
+                            <p>التسجيل مجاني، ولكن يتم خصم نسبة إدارية بسيطة (يتم توضيحها في العقد) من كل استشارة أو
+                                خدمة تتم عبر المنصة مقابل توفير التكنولوجيا والدعم الفني وحماية حقوق الطرفين.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal">
+        <div class="contact-section">
+            <div class="contact-info">
+                <h3>لم تجد إجابة لسؤالك؟</h3>
+                <p>فريق الدعم الفني متواجد على مدار الساعة لمساعدتك في أي مشكلة تقنية، استفسار مالي، أو أسئلة حول حسابك.
+                </p>
+                <ul class="contact-methods">
+                    <li><i class="bi bi-whatsapp"></i> الدعم عبر واتساب: +20 123 456 7890</li>
+                    <li><i class="bi bi-envelope"></i> البريد: support@adala.tech</li>
+                    <li><i class="bi bi-headset"></i> الخط الساخن: 19XXX</li>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <h4><i class="bi bi-send text-gold"></i> أرسل رسالة للدعم الفني</h4>
+                <form action="#" method="POST"
+                    onsubmit="event.preventDefault(); alert('تم استلام تذكرتك بنجاح! سيتم الرد عليك عبر البريد الإلكتروني قريباً.');">
+                    <div class="form-group">
+                        <label class="form-label">الاسم بالكامل</label>
+                        <input type="text" class="form-control" placeholder="أدخل اسمك الكريم" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+                        <input type="text" class="form-control" placeholder="للتواصل معك" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نوع المشكلة / الاستفسار</label>
+                        <select class="form-control" required>
+                            <option value="">-- يرجى التحديد --</option>
+                            <option value="tech">مشكلة تقنية (لا أستطيع الدخول / خطأ في الموقع)</option>
+                            <option value="billing">استفسار مالي (دفع، فواتير، استرجاع)</option>
+                            <option value="lawyer">حسابات المحامين (توثيق، مستحقات)</option>
+                            <option value="other">استفسار عام أو اقتراح</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تفاصيل الرسالة</label>
+                        <textarea class="form-control" placeholder="يرجى شرح مشكلتك أو استفسارك بالتفصيل..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">إرسال التذكرة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 50px; background-color: var(--bg-body);"></div>
+
+    <script src="main.js"></script>
+
+    <script>
+        // ==========================================
+        // 5. دالة السكرول الذكي للأقسام الداخلية (Smart Scroll)
+        // ==========================================
+
+        window.scrollToSection = function (targetId) {
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                // حساب طول الهيدر 
+                const headerHeight = document.getElementById('main-header').offsetHeight || 100;
+
+                // حساب مكان العنصر وطرح الهيدر منه + 20 بيكسل مسافة تنفس
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerHeight - 20;
+
+                // تنفيذ السكرول
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+    </script>
+
+</body>
+
+</html>
