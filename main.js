@@ -4,36 +4,96 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. أكواد الـ HTML للهيدر والفوتر والشات العائم (Components)
     // ==========================================
     // فحص حالة تسجيل الدخول
+    // فحص حالة تسجيل الدخول
     const isLoggedIn = localStorage.getItem('adala_logged_in') === 'true';
-
-    // تحديد شكل زرار الدخول بناءً على الحالة
-    const authButtons = isLoggedIn
-        ? `<div style="display: flex; gap: 10px; align-items: center;">
-             <a href="dashboard.html" class="btn-login" style="background: var(--accent-gold); color: var(--primary-dark);"><i class="bi bi-grid-1x2-fill ml-2"></i> لوحة التحكم</a>
-             <button onclick="logout()" title="تسجيل خروج" style="background: transparent; color: #ef4444; border: none;width: 40px; height: 40px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; font-size: 20px;"><i class="bi bi-box-arrow-right"></i></button>
+    
+    // تصميم الأزرار (مع إضافة كلاسات للتحكم في النص على الموبايل)
+    const authButtons = isLoggedIn 
+        ? `<div class="auth-buttons-wrapper">
+             <a href="dashboard.html" class="btn-login dash-btn">
+                <i class="bi bi-grid-1x2-fill"></i> 
+                <span class="desktop-text" style="margin-right: 5px;">لوحة التحكم</span>
+             </a>
+             <button onclick="logout()" class="btn-logout" title="تسجيل خروج">
+                <i class="bi bi-box-arrow-right"></i>
+             </button>
            </div>`
-        : `<a href="login.html" class="btn-login"><i class="bi bi-shield-lock ml-2"></i> دخول / تسجيل</a>`;
+        : `<a href="login.html" class="btn-login">
+             <i class="bi bi-shield-lock"></i> 
+             <span class="desktop-text" style="margin-right: 5px;">دخول / تسجيل</span>
+             <span class="mobile-text" style="margin-right: 5px; display: none;">دخول</span>
+           </a>`;
 
     const headerHTML = `
     <style>
+        /* ================= ستايل الشاشات الكبيرة (Desktop) ================= */
         .nav-dropdown { position: relative; display: inline-block; }
         .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 15px; background: transparent; }
-        .dropdown-menu { display: none; position: absolute; top: calc(100% + 15px); right: 0; background: white; min-width: 180px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; z-index: 100; border: 1px solid #e2e8f0; }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 15px); right: 0; background: white; min-width: 180px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 12px; z-index: 100; border: 1px solid #e2e8f0; overflow: hidden; }
         .nav-dropdown:hover .dropdown-menu { display: block; animation: fadeIn 0.3s ease; }
         .dropdown-menu a { display: block; padding: 12px 20px; color: var(--primary-dark); font-size: 14px; font-weight: 600; border-bottom: 1px solid #f1f5f9; transition: 0.3s; }
         .dropdown-menu a:hover { background: #f8fafc; color: var(--accent-gold); padding-right: 25px; }
         .dropdown-menu a:last-child { border-bottom: none; }
+        
+        .auth-buttons-wrapper { display: flex; gap: 10px; align-items: center; }
+        .dash-btn { background: var(--accent-gold) !important; color: var(--primary-dark) !important; border: none !important; }
+        .btn-logout { background: transparent; color: #ef4444; border: 1px solid #ef4444; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .btn-logout:hover { background: #ef4444; color: white; }
+
+        /* ================= إصلاحات الموبايل (Mobile Fixes) ================= */
+        @media (max-width: 992px) {
+            /* 1. إصلاح زرار تسجيل الدخول عشان مياخدش سطرين */
+            .desktop-text { display: none !important; } /* إخفاء النص الطويل */
+            .mobile-text { display: inline !important; } /* إظهار كلمة "دخول" فقط */
+            
+            .btn-login { 
+                padding: 8px 12px !important; 
+                font-size: 13px !important; 
+                white-space: nowrap; /* يمنع نزول النص لسطر تاني نهائياً */
+            }
+            .auth-buttons-wrapper { gap: 5px; }
+            .btn-logout { width: 35px; height: 35px; font-size: 16px; }
+            
+            /* تصغير اللوجو قليلاً لتوفير مساحة للزراير */
+            .logo { font-size: 20px !important; }
+            .logo span { font-size: 12px !important; }
+
+            /* 2. إصلاح قائمة "المزيد" (الدروب داون) عشان متختفيش برا الشاشة */
+            .dropdown-menu {
+                position: static !important; /* يلغي الطفو ويخليها تزق المحتوى لتحت */
+                box-shadow: none !important;
+                border: none !important;
+                border-right: 3px solid var(--accent-gold) !important; /* خط دهبي شيك عاليمين */
+                border-radius: 0 !important;
+                background: #f8fafc !important;
+                margin-top: 10px;
+                width: 100%;
+            }
+            .dropdown-menu a { padding: 10px 20px !important; border-bottom: 1px solid #e2e8f0; }
+            
+            /* 3. ضبط محاذاة الهيدر */
+            .header-content { 
+                align-items: center !important; 
+                gap: 10px; 
+            }
+        }
     </style>
+    
     <header id="main-header">
-        <div class="container header-content">
+        <div class="container header-content" style="display: flex; justify-content: space-between; align-items: center;">
             <div class="logo"><i class="bi bi-bank"></i> عدالة <span>TECH</span></div>
-            <i class="bi bi-list mobile-toggle" id="mobile-menu-btn"></i>
+            
+            ${authButtons}
+            
+            <i class="bi bi-list mobile-toggle" id="mobile-menu-btn" style="font-size: 28px; cursor: pointer;"></i>
+            
             <nav>
                 <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">الرئيسية</a></li>
                     <li><a href="services.html">الخدمات</a></li>
                     <li><a href="lawyers.html">المحامين</a></li>
                     <li><a href="index.html#plans" class="scroll-link">الأسعار</a></li>
+                    
                     <li class="nav-dropdown">
                         <a href="#" style="cursor: default;">المزيد <i class="bi bi-chevron-down" style="font-size: 12px; margin-right: 5px;"></i></a>
                         <div class="dropdown-menu">
@@ -45,7 +105,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </li>
                 </ul>
             </nav>
-            ${authButtons}
         </div>
     </header>
     `;
