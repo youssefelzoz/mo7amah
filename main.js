@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : `<a href="login.html" class="btn-login">
              <i class="bi bi-shield-lock"></i> 
              <span class="desktop-text" style="margin-right: 5px;">دخول / تسجيل</span>
-             <span class="mobile-text" style="margin-right: 5px; display: none;">دخول</span>
+             <span class="mobile-text" style="margin-right: 5px; font-size: 24px; display: none;">دخول</span>
            </a>`;
 
     const headerHTML = `
